@@ -76,7 +76,27 @@ const getUser = async (req, res, next) => {
 // Update a user
 const updateUser = async (req, res, next) => {
   try {
-    const user = await User.findByIdAndUpdate(req.paramas.id, req.body, {
+    const userData = req.body;
+    let imageLink = "";
+
+    if (req.file) {
+      // Handle image upload
+      const uploadResult = await uploadImageToDrive(
+        req.file.path,
+        userData._id.toString()
+      );
+      imageLink = uploadResult.link;
+
+      // Cleanup the temporary file after upload
+      fs.unlinkSync(req.file.path);
+    }
+
+    const newUser = new User({
+      ...userData,
+      profile_picture: imageLink,
+    });
+
+    const user = await User.findByIdAndUpdate(req.paramas.id, newUser, {
       new: true,
       runValidators: true,
     });
