@@ -34,6 +34,9 @@ const addUser = async (req, res, next) => {
       data: user,
     });
   } catch (error) {
+    if (error.code === 11000) {
+      return next(new AppError("Email already exists", 400));
+    }
     next(error);
   }
 };

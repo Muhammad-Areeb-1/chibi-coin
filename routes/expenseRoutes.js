@@ -1,25 +1,19 @@
 const express = require("express");
-const Expense = require("../models/ExpenseModel");
+const {
+  getExpenses,
+  addExpense,
+  getExpense,
+  updateExpense,
+  deleteExpense,
+} = require("../controllers/expenseControllers");
+const { validateExpense } = require("../validators/validateExpense");
 
 const router = express.Router();
 
-router.get("/", async (req, res) => {
-  try {
-    const expenses = await Expense.find({});
-    res.status(200).json(expenses);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
-router.post("/", async (req, res) => {
-  try {
-    const expense = new Expense(req.body);
-    await expense.save();
-    res.status(200).json(expense);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
+router.get("/", getExpenses);
+router.post("/", validateExpense, addExpense);
+router.get("/:id", getExpense);
+router.put("/:id", validateExpense, updateExpense);
+router.delete("/:id", deleteExpense);
 
 module.exports = router;
