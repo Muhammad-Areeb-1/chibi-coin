@@ -26,9 +26,9 @@ const validateUser = [
     .withMessage("Password must be at least 6 characters long."),
 
   body("profile_picture")
-    .optional()
-    .isURL()
-    .withMessage("Profile picture must be a valid URL."),
+    // .isURL()
+    // .withMessage("Profile picture must be a valid URL."),
+    .optional(),
 
   body("expenses.*")
     .optional()

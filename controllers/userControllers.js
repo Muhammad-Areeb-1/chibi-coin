@@ -1,20 +1,39 @@
+const fs = require("fs");
+
 const AppError = require("../utils/AppError");
 const User = require("../models/UserModel");
+const { uploadImageToDrive } = require("../services/driveService");
 
-// Add a new user
+// Add a new user with optional image upload
 const addUser = async (req, res, next) => {
   try {
-    const user = new User(req.body);
+    const userData = req.body;
+    let imageLink = "";
+
+    if (req.file) {
+      // Handle image upload
+      const uploadResult = await uploadImageToDrive(
+        req.file.path,
+        userData._id.toString()
+      );
+      imageLink = uploadResult.link;
+
+      // Cleanup the temporary file after upload
+      fs.unlinkSync(req.file.path);
+    }
+
+    const user = new User({
+      ...userData,
+      profile_picture: imageLink,
+    });
+
     await user.save();
+
     res.status(201).json({
       success: true,
       data: user,
     });
   } catch (error) {
-    // Handle MongoDB duplicate key error
-    if (error.code === 11000) {
-      return next(new AppError("Email already exists", 400));
-    }
     next(error);
   }
 };

@@ -3,13 +3,15 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const bodyParser = require("body-parser");
 const connectDB = require("./config/db");
-const errorHandler = require("./middleware/errorHandler");
+const errorHandler = require("./middlewares/errorHandler");
 const userRoutes = require("./routes/userRoutes");
 
 dotenv.config();
 connectDB();
 
 const app = express();
+
+// --------------------------------------------  MIDDLEWARE  -------------------------------------------
 app.use(cors());
 app.use(bodyParser.json());
 app.use(errorHandler);
