@@ -2,18 +2,11 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 
 const userSchema = new mongoose.Schema({
-  first_name: {
+  name: {
     type: String,
-    required: [true, "First name is required."],
-    minlength: [2, "First name must be at least 2 characters long."],
-    maxlength: [50, "First name cannot exceed 50 characters."],
-  },
-
-  last_name: {
-    type: String,
-    required: [true, "Last name is required."],
-    minlength: [2, "Last name must be at least 2 characters long."],
-    maxlength: [50, "Last name cannot exceed 50 characters."],
+    required: [true, "Name is required."],
+    minlength: [3, "Name must be at least 3 characters long."],
+    maxlength: [50, "Name cannot exceed 50 characters."],
   },
 
   email: {
@@ -29,20 +22,27 @@ const userSchema = new mongoose.Schema({
     minlength: [6, "Password must be at least 6 characters long."],
   },
 
-  profile_picture: {
+  currency: {
     type: String,
-    validate: {
-      validator: function (url) {
-        return /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i.test(url);
-      },
-      message: "Profile picture must have a valid URL.",
-    },
+    // required: [true, "Currency is required."],
+    enum: ["USD", "PKR"],
   },
 
-  expenses: [
+  imageUri: {
+    type: String,
+    required: false,
+    // validate: {
+    //   validator: function (url) {
+    //     return /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i.test(url);
+    //   },
+    //   message: "Profile picture must have a valid URL.",
+    // },
+  },
+
+  transactions: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Expense",
+      ref: "Transaction",
     },
   ],
 
@@ -53,10 +53,17 @@ const userSchema = new mongoose.Schema({
     },
   ],
 
-  saving_goals: [
+  goals: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "SavingGoal",
+      ref: "Goal",
+    },
+  ],
+
+  notifications: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Notification",
     },
   ],
 });

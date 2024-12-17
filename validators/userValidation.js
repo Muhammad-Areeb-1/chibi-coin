@@ -1,21 +1,29 @@
 const { body } = require("express-validator");
 
 const validateUser = [
-  body("first_name")
-    .trim()
-    .escape()
-    .notEmpty()
-    .withMessage("First name is required.")
-    .isLength({ min: 2, max: 50 })
-    .withMessage("First name must be between 2 and 50 characters."),
+  // body("first_name")
+  //   .trim()
+  //   .escape()
+  //   .notEmpty()
+  //   .withMessage("First name is required.")
+  //   .isLength({ min: 2, max: 50 })
+  //   .withMessage("First name must be between 2 and 50 characters."),
 
-  body("last_name")
+  // body("last_name")
+  //   .trim()
+  //   .notEmpty()
+  //   .escape()
+  //   .withMessage("Last name is required.")
+  //   .isLength({ min: 2, max: 50 })
+  //   .withMessage("Last name must be between 2 and 50 characters."),
+
+  body("name")
     .trim()
-    .notEmpty()
     .escape()
-    .withMessage("Last name is required.")
-    .isLength({ min: 2, max: 50 })
-    .withMessage("Last name must be between 2 and 50 characters."),
+    .notEmpty()
+    .withMessage("Name is required.")
+    .isLength({ min: 3, max: 50 })
+    .withMessage("Name must be between 3 and 50 characters."),
 
   body("email").trim().isEmail().withMessage("Invalid email address."),
 

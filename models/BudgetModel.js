@@ -7,26 +7,51 @@ const budgetSchema = new mongoose.Schema({
     required: true,
   },
 
-  category: {
+  name: {
     type: String,
-    required: [true, "Category is required."],
-    minlength: [3, "Category must be at least 3 characters long."],
-    maxlength: [50, "Category cannot exceed 50 characters."],
+    required: [true, "Name is required."],
+    minlength: [3, "Name must be at least 3 characters long."],
+    maxlength: [50, "Name cannot exceed 50 characters."],
   },
 
-  total_amount: {
+  categories: [
+    {
+      type: String,
+      // required: [true, "Category is required."],
+      minlength: [3, "Category must be at least 3 characters long."],
+      maxlength: [50, "Category cannot exceed 50 characters."],
+    },
+  ],
+
+  amount: {
     type: Number,
-    required: [true, "Total amount is required."],
+    required: [true, "Amount is required."],
     min: [0, "Total amount cannot be negative."],
   },
 
-  period: {
+  spent: {
+    type: Number,
+    default: 0,
+  },
+
+  duration: {
     type: String,
-    enum: ["weekly", "monthly", "yearly"],
+    enum: ["One Time", "Week", "Month", "Year"],
     required: false,
   },
 
-  start_date: {
+  date: {
+    type: Date,
+    required: [true, "Date is required."],
+    validate: {
+      validator: function (value) {
+        return value <= new Date();
+      },
+      message: "Date cannot be in the future.",
+    },
+  },
+
+  startDate: {
     type: Date,
     validate: {
       validator: function (value) {
@@ -36,7 +61,7 @@ const budgetSchema = new mongoose.Schema({
     },
   },
 
-  end_date: {
+  endDate: {
     type: Date,
     validate: {
       validator: function (value) {

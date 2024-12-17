@@ -1,41 +1,41 @@
 const mongoose = require("mongoose");
 
-const savingGoalSchema = new mongoose.Schema({
+const goalSchema = new mongoose.Schema({
   user_id: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
     required: true,
   },
 
-  title: {
+  name: {
     type: String,
-    required: [true, "Title is required."],
+    required: [true, "Name is required."],
     minlength: [3, "Title must be at least 3 characters long."],
     maxlength: [100, "Title cannot exceed 100 characters."],
   },
 
-  target_amount: {
+  target: {
     type: Number,
     required: [true, "Target amount is required."],
     min: [0, "Target amount cannot be negative."],
   },
 
-  current_amount: {
+  saved: {
     type: Number,
-    required: [true, "Current amount is required."],
-    min: [0, "Current amount cannot be negative."],
+    required: [true, "Saved amount is required."],
+    min: [0, "Saved amount cannot be negative."],
   },
 
-  target_date: {
+  desiredDate: {
     type: Date,
-    required: [true, "Target date is required."],
+    required: [true, "Desired date is required."],
     validate: {
       validator: function (value) {
         return value > Date.now();
       },
-      message: "Target date must be in the future.",
+      message: "Desired date must be in the future.",
     },
   },
 });
 
-module.exports = mongoose.model("SavingGoal", savingGoalSchema);
+module.exports = mongoose.model("Goal", goalSchema);

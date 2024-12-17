@@ -2,14 +2,20 @@ const express = require("express");
 const { verifyFirebaseToken } = require("../middlewares/authMiddleware");
 const upload = require("../middlewares/multer");
 const { validateUser } = require("../validators/userValidation");
+const { validateRequest } = require("../middlewares/validateRequest");
 
 const {
   getUsers,
   addUser,
   getUser,
+  getUserFromEmail,
   updateUser,
   deleteUser,
-} = require("../controllers/userControllers");
+  getUserNotifications,
+  getUserTransactions,
+  getUserBudgets,
+  getUserGoals,
+} = require("../controllers/userController");
 
 const router = express.Router();
 
@@ -21,20 +27,47 @@ router.post("/verify-token", (req, res) => {
   });
 });
 
-router.post("/", validateUser, upload.single("profile_picture"), addUser);
+router.post(
+  "/",
+  validateUser,
+  validateRequest,
+  upload.single("profile_picture"),
+  addUser
+);
 
 router.get("/", getUsers);
 
 router.get("/:id", getUser);
 
+router.get("/email/:email", getUserFromEmail);
+
 router.put(
   "/:id",
   validateUser,
+  validateRequest,
   upload.single("profile_picture"),
-  verifyFirebaseToken,
+  // verifyFirebaseToken,
   updateUser
 );
 
-router.delete("/:id", verifyFirebaseToken, deleteUser);
+router.delete(
+  "/:id",
+  // verifyFirebaseToken,
+  deleteUser
+);
+
+// ------------------------------------------------  Combined Routes  ------------------------------------------------
+
+// Route to get notifications for a user
+router.get("/:id/notifications", getUserNotifications);
+
+// Route to get transactions for a user
+router.get("/:id/transactions", getUserTransactions);
+
+// Route to get budgets for a user
+router.get("/:id/budgets", getUserBudgets);
+
+// Route to get goals for a user
+router.get("/:id/goals", getUserGoals);
 
 module.exports = router;

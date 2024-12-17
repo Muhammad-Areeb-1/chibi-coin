@@ -5,9 +5,13 @@ const bodyParser = require("body-parser");
 const connectDB = require("./config/db");
 const errorHandler = require("./middlewares/errorHandler");
 const userRoutes = require("./routes/userRoutes");
+const transactionRoutes = require("./routes/transactionRoutes");
+const budgetRoutes = require("./routes/budgetRoutes");
+const goalRoutes = require("./routes/goalRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 
 dotenv.config();
-connectDB();
+// connectDB();
 
 const app = express();
 
@@ -29,8 +33,17 @@ app.use(errorHandler);
 // // -----------------------------------------------------------------------------------------------
 
 app.use("/api/users", userRoutes);
+app.use("/api/transactions", transactionRoutes);
+app.use("/api/budgets", budgetRoutes);
+app.use("/api/goals", goalRoutes);
+app.use("/api/notifications", notificationRoutes);
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server is running at:  http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== "test") {
+  const PORT = process.env.PORT || 5000;
+  connectDB();
+  app.listen(PORT, () => {
+    console.log(`Server is running at:  http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

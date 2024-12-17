@@ -1,20 +1,20 @@
-const { body, validationResult } = require("express-validator");
+const { body } = require("express-validator");
 
 const validateRecurringDetail = [
- 
   body("expenseId")
     .notEmpty()
     .withMessage("Expense ID is required.")
     .isInt()
     .withMessage("Expense ID must be a valid number.")
     .toInt(),
-  
+
   body("frequency")
     .notEmpty()
     .withMessage("Frequency is required.")
     .isIn(["daily", "weekly", "monthly", "yearly"])
-    .withMessage('Frequency must be one of: "daily", "weekly", "monthly", "yearly"'),
-
+    .withMessage(
+      'Frequency must be one of: "daily", "weekly", "monthly", "yearly"'
+    ),
 
   body("start_date")
     .notEmpty()
@@ -40,14 +40,4 @@ const validateRecurringDetail = [
     }),
 ];
 
-const checkValidationErrors = (req, res, next) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({
-      errors: errors.array(),
-    });
-  }
-  next();
-};
-
-module.exports = { validateRecurringDetail, checkValidationErrors };
+module.exports = { validateRecurringDetail };

@@ -1,13 +1,12 @@
-const { body, validationResult } = require("express-validator");
+const { body } = require("express-validator");
 
-
-const validateSavingGoal = [
+const validateGoal = [
   body("user_id")
     .notEmpty()
     .withMessage("User ID is required.")
     .isMongoId()
     .withMessage("User ID must be a valid MongoDB ObjectId."),
-  
+
   body("title")
     .notEmpty()
     .withMessage("Title is required.")
@@ -59,17 +58,6 @@ const validateSavingGoal = [
     .optional()
     .isIn(["active", "completed", "paused"])
     .withMessage('Status must be one of: "active", "completed", or "paused"'),
-
 ];
 
-const checkValidationErrors = (req, res, next) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({
-      errors: errors.array(),
-    });
-  }
-  next();
-};
-
-module.exports = { validateSavingGoal, checkValidationErrors };
+module.exports = { validateGoal };

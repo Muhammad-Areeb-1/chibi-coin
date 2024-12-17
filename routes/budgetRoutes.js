@@ -5,15 +5,16 @@ const {
   getBudget,
   updateBudget,
   deleteBudget,
-} = require("../controllers/budgetControllers");
-const { validateBudget } = require("../validators/recuringDetailValidator");
+} = require("../controllers/budgetController");
+const { validateBudget } = require("../validators/budgetValidator");
+const { validateRequest } = require("../middlewares/validateRequest");
 
 const router = express.Router();
 
 router.get("/", getBudgets);
-router.post("/", validateBudget, addBudget);
+router.post("/", validateBudget, validateRequest, addBudget);
 router.get("/:id", getBudget);
-router.put("/:id", validateBudget, updateBudget);
+router.put("/:id", validateBudget, validateRequest, updateBudget);
 router.delete("/:id", deleteBudget);
 
 module.exports = router;

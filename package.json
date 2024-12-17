@@ -4,7 +4,7 @@
   "description": "Chibi-Coin Backend",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "cross-env NODE_ENV=test jest",
     "start": "node server.js",
     "server": "nodemon server.js"
   },
@@ -26,6 +26,9 @@
     "openid-client": "^5.7.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.7"
+    "cross-env": "^7.0.3",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.7",
+    "supertest": "^7.0.0"
   }
 }
