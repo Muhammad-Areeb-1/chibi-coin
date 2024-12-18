@@ -1,6 +1,6 @@
-// src/screens/DetailsScreen.js
-import React from "react";
+import React, { useContext, useState } from "react";
 import { StyleSheet, View, ScrollView } from "react-native";
+import { useFocusEffect } from "@react-navigation/native"; // Import useFocusEffect
 import DefaultLayout from "../layout/DefaultLayout";
 import Titlebar from "../layout/Titlebar";
 import Footer from "../layout/Footer";
@@ -9,12 +9,16 @@ import GoalBox from "../goals/GoalBox";
 import { DataContext, fetchBudgetsGoalsData } from "../contexts/DataContext";
 
 export default function DetailsScreen() {
+  const { data } = useContext(DataContext);
+
   useFocusEffect(
     React.useCallback(() => {
-      const { data } = useContext(DataContext);
-      // console.log("Hello World");
-      fetchBudgetsGoalsData(data.user.id);
-    }, [])
+      async function fetchData() {
+        await fetchBudgetsGoalsData(data.user.id);
+      }
+
+      fetchData();
+    }, [data.user.id])
   );
 
   return (

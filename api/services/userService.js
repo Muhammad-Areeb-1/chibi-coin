@@ -1,4 +1,4 @@
-const { apiClient, userApiClient } = require("./apiClient");
+const { apiClient, userApiClient } = require("../apiClient");
 
 export const createUser = async (userData, picture) => {
   const formData = new FormData();

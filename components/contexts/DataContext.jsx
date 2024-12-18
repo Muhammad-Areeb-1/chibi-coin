@@ -1,5 +1,6 @@
 import React, { createContext, useState } from "react";
 import {
+  createUser,
   editUser,
   fetchUserNotifications,
   fetchUserTransactions,
@@ -200,6 +201,10 @@ export const DataProvider = ({ children }) => {
     }));
   };
 
+  const addUser = async (user) => {
+    const newUser = await createUser(user);
+  };
+
   const addTransaction = async (transaction) => {
     const currentDate = new Date();
     const newTransaction = await createTransaction(transaction);
@@ -305,6 +310,8 @@ export const DataProvider = ({ children }) => {
         fetchUserData,
         fetchNotificationsData,
         fetchBudgetsGoalsData,
+        getDataAfterAuth,
+        addUser,
         addBudget,
         addGoal,
         updateGoal,

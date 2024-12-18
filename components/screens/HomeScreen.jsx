@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useContext } from "react";
 import {
   StyleSheet,
   View,
@@ -39,12 +39,15 @@ export default function HomeScreen({ navigation }) {
     }).start();
   }, [index]);
 
+  const { data } = useContext(DataContext);
   useFocusEffect(
     React.useCallback(() => {
-      const { data } = useContext(DataContext);
-      // console.log("Hello World");
-      fetchHomePageData(data.user.id);
-    }, [])
+      async function fetchData() {
+        await fetchHomePageData(data.user.id);
+      }
+
+      fetchData();
+    }, [data.user.id])
   );
 
   const CustomTabBar = ({ navigationState, setIndex }) => {

@@ -9,7 +9,7 @@ import {
   Alert,
 } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
-import { DataContext, fetchInitialData } from "../contexts/DataContext";
+import { DataContext, addUser } from "../contexts/DataContext";
 import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 import app from "../utils/firebaseConfig";
 
@@ -22,7 +22,7 @@ const CreateAccountScreen = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSignUp = () => {
+  const handleSignUp = async () => {
     // Validate inputs
     if (!name || !email || !password) {
       Alert.alert("Error", "Please fill in all fields.");
@@ -36,7 +36,7 @@ const CreateAccountScreen = ({ navigation }) => {
       .then((userCredential) => {
         // Successfully created user
         const user = userCredential.user;
-        fetchInitialData(user.email);
+        // fetchInitialData(user.email);
 
         console.log("User created:", user);
 
@@ -74,6 +74,12 @@ const CreateAccountScreen = ({ navigation }) => {
         console.log("Error during sign-up:", errorCode, errorMessage);
         Alert.alert("Error", `Code: ${errorCode}, Message: ${errorMessage}`);
       });
+    const newUser = {
+      name: name,
+      email: email,
+      password: password,
+    };
+    await addUser(newUser);
   };
 
   return (

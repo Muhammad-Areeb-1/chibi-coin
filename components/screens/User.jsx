@@ -1,4 +1,5 @@
 import React, { useContext, useState } from "react";
+import { useFocusEffect } from "@react-navigation/native"; // Import useFocusEffect
 import {
   View,
   Text,
@@ -27,10 +28,12 @@ const User = ({ navigation }) => {
 
   useFocusEffect(
     React.useCallback(() => {
-      const { data } = useContext(DataContext);
-      // console.log("Hello World");
-      fetchUserData(data.user.id);
-    }, [])
+      async function fetchData() {
+        await fetchUserData(data.user.id);
+      }
+
+      fetchData();
+    }, [data.user.id])
   );
 
   const pickImageAndUpload = async () => {

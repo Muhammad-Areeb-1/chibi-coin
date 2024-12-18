@@ -19,7 +19,7 @@ const LoginScreen = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     // Validate input
     if (!email || !password) {
       Alert.alert("Error", "Please fill in all fields.");
@@ -30,7 +30,6 @@ const LoginScreen = ({ navigation }) => {
     signInWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
         const user = userCredential.user;
-        getDataAfterAuth(user.email);
 
         // If successful, show success alert and navigate
         Alert.alert("Success", "Login successful!");
@@ -49,6 +48,7 @@ const LoginScreen = ({ navigation }) => {
           Alert.alert("Error", `Login failed: ${errorMessage}`);
         }
       });
+    await getDataAfterAuth(email);
   };
   return (
     <View style={styles.container}>

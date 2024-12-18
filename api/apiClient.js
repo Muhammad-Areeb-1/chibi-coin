@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const apiServerUrl = "http://localhost:5000";
+const apiServerUrl = "http://192.168.18.17:5000";
 
 const apiClient = axios.create({
   baseURL: `${apiServerUrl}/api`,
@@ -18,26 +18,26 @@ const userApiClient = axios.create({
 });
 
 apiClient.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
+  // (config) => {
+  //   const token = localStorage.getItem("token");
+  //   if (token) {
+  //     config.headers.Authorization = `Bearer ${token}`;
+  //   }
+  //   return config;
+  // },
   (error) => {
     return Promise.reject(error);
   }
 );
 
 userApiClient.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
+  // (config) => {
+  //   const token = localStorage.getItem("token");
+  //   if (token) {
+  //     config.headers.Authorization = `Bearer ${token}`;
+  //   }
+  //   return config;
+  // },
   (error) => {
     return Promise.reject(error);
   }

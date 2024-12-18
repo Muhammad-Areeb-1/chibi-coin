@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import { useFocusEffect } from "@react-navigation/native"; // Import useFocusEffect
 import DefaultLayout from "../layout/DefaultLayout";
 import Backbar from "../layout/Backbar";
 import { DataContext, fetchNotificationsData } from "../contexts/DataContext";
@@ -19,10 +20,12 @@ const Notification = () => {
 
   useFocusEffect(
     React.useCallback(() => {
-      // const { data } = useContext(DataContext);
-      // console.log("Hello World");
-      fetchNotificationsData(data.user.id);
-    }, [])
+      async function fetchData() {
+        await fetchNotificationsData(data.user.id);
+      }
+
+      fetchData();
+    }, [data.user.id])
   );
 
   const renderItem = ({ item }) => (
