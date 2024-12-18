@@ -6,6 +6,7 @@ const { uploadImageToDrive } = require("../services/driveService");
 
 // Add a new user with optional image upload
 const addUser = async (req, res, next) => {
+  console.log("Adding User");
   try {
     const userData = req.body;
     let imageLink = "";
