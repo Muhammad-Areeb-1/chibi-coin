@@ -1,5 +1,6 @@
 const AppError = require("../utils/AppError");
 const Budget = require("../models/BudgetModel");
+const User = require("../models/UserModel");
 
 // Add a new budget
 const addBudget = async (req, res, next) => {

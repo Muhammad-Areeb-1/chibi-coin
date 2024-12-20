@@ -7,29 +7,43 @@ const validateBudget = [
     .isMongoId()
     .withMessage("User ID must be a valid MongoDB ObjectId."),
 
-  body("category")
+  body("name")
     .notEmpty()
-    .withMessage("Category is required.")
+    .withMessage("name is required.")
     .isString()
-    .withMessage("Category must be a string.")
+    .withMessage("name must be a string.")
     .isLength({ min: 3, max: 50 })
-    .withMessage("Category must be between 3 and 50 characters."),
+    .withMessage("name must be between 3 and 50 characters."),
 
-  body("total_amount")
+  // body("category")
+  //     .notEmpty()
+  //     .withMessage("Category is required.")
+  //     .isString()
+  //     .withMessage("Category must be a string.")
+  //     .isLength({ min: 3, max: 50 })
+  //     .withMessage("Category must be between 3 and 50 characters."),
+
+  body("amount")
     .notEmpty()
-    .withMessage("Total amount is required.")
+    .withMessage("Amount is required.")
     .isFloat({ min: 0 })
-    .withMessage("Total amount must be a positive number.")
+    .withMessage("Amount must be a positive number.")
     .toFloat(),
 
-  body("period")
+  body("duration")
     .optional()
     .isString()
-    .withMessage("Period must be a string.")
-    .isIn(["weekly", "monthly", "yearly"])
-    .withMessage("Period must be one of: 'weekly', 'monthly', or 'yearly'."),
+    .withMessage("duration must be a string.")
+    .isIn(["One-Time", "Week", "Month", "Year"])
+    .withMessage(
+      'duration must be one of: "One-Time", "Week", "Month", or "Year"'
+    ),
 
-  body("start_date")
+  // body("date")
+  //   .isISO8601()
+  //   .withMessage("Date must be a valid date (ISO format)."),
+
+  body("startDate")
     .optional()
     .isISO8601()
     .withMessage("Start date must be a valid date (ISO format).")
@@ -40,7 +54,7 @@ const validateBudget = [
       return true;
     }),
 
-  body("end_date")
+  body("endDate")
     .optional()
     .isISO8601()
     .withMessage("End date must be a valid date (ISO format).")

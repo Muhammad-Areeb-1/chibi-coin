@@ -7,13 +7,13 @@ const validateTransaction = [
     .isMongoId()
     .withMessage("User ID must be a valid MongoDB ObjectId."),
 
-  body("category")
+  body("name")
     .notEmpty()
-    .withMessage("Category is required.")
+    .withMessage("name is required.")
     .isString()
-    .withMessage("Category must be a string.")
+    .withMessage("name must be a string.")
     .isLength({ min: 3, max: 50 })
-    .withMessage("Category must be between 3 and 50 characters."),
+    .withMessage("name must be between 3 and 50 characters."),
 
   body("amount")
     .notEmpty()
@@ -22,43 +22,74 @@ const validateTransaction = [
     .withMessage("Amount must be a positive number.")
     .toFloat(),
 
+  // body("currency")
+  //   .notEmpty()
+  //   .withMessage("Currency is required.")
+  //   .isIn(["USD", "PKR"])
+  //   .withMessage("Currency must be either 'USD' or 'PKR'."),
+
   body("type")
     .notEmpty()
     .withMessage("Type is required.")
     .isString()
     .withMessage("Type must be a string.")
-    .isIn(["Income", "Expense"])
-    .withMessage("Type must be either 'Income' or 'Expense'."),
+    .isIn(["deducted", "added"])
+    .withMessage("Type must be either 'deducted' or 'added'."),
 
-  body("description")
-    .notEmpty()
-    .withMessage("Description is required.")
+  body("notes")
+    // .notEmpty()
+    // .withMessage("notes is required.")
     .isString()
-    .withMessage("Description must be a string.")
-    .isLength({ min: 5, max: 200 })
-    .withMessage("Description must be between 5 and 200 characters."),
-
+    .withMessage("notes must be a string."),
+  // .isLength({ min: 5, max: 200 })
+  // .withMessage("notes must be between 5 and 200 characters.")
   body("date")
     .notEmpty()
     .withMessage("Date is required.")
     .isISO8601()
-    .withMessage("Date must be a valid date (ISO format).")
+    .withMessage("Date must be a valid date (ISO format)."),
+  // .custom((value) => {
+  //   if (new Date(value) > Date.now()) {
+  //     throw new Error("Date cannot be in the future.");
+  //   }
+  //   return true;
+  // }),
+
+  body("isRecurring")
+    .optional()
+    .isBoolean()
+    .withMessage("Recurring detail must have a boolean value."),
+
+  body("frequency")
+    .optional()
+    .isString()
+    .withMessage("Frequency must be a string.")
+    .isIn(["daily", "weekly", "monthly", "yearly"])
+    .withMessage(
+      "Frequency must be one of: 'Daily', 'Weekly', 'Monthly', or 'Yearly'."
+    ),
+
+  body("startdate")
+    .optional()
+    .isISO8601()
+    .withMessage("Start date must be a valid date (ISO format).")
     .custom((value) => {
-      if (new Date(value) > Date.now()) {
-        throw new Error("Date cannot be in the future.");
+      if (new Date(value) < Date.now()) {
+        throw new Error("Start date cannot be in the past.");
       }
       return true;
     }),
 
-  body("recurring")
+  body("endDate")
     .optional()
-    .isMongoId()
-    .withMessage("Recurring detail must be a valid MongoDB ObjectId."),
-
-  body("receipt")
-    .optional()
-    .isURL()
-    .withMessage("Receipt must be a valid URL."),
+    .isISO8601()
+    .withMessage("End date must be a valid date (ISO format).")
+    .custom((value, { req }) => {
+      if (value && new Date(value) <= new Date(req.body.startdate)) {
+        throw new Error("End date must be after the start date.");
+      }
+      return true;
+    }),
 ];
 
 module.exports = { validateTransaction };

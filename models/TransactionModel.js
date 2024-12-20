@@ -24,30 +24,31 @@ const transactionSchema = new mongoose.Schema({
     type: String,
     required: [true, "Currency is required."],
     enum: ["USD", "PKR"],
+    default: "PKR",
   },
 
   type: {
     type: String,
     required: [true, "Type is required."],
-    enum: ["Income", "Expense"],
+    enum: ["deducted", "added"],
   },
 
   notes: {
     type: String,
-    required: [true, "Notes is required."],
-    minlength: [5, "Notes must be at least 5 characters long."],
+    // required: [true, "Notes is required."],
+    // minlength: [5, "Notes must be at least 5 characters long."],
     maxlength: [200, "Notes cannot exceed 200 characters."],
   },
 
   date: {
     type: Date,
     required: [true, "Date is required."],
-    validate: {
-      validator: function (value) {
-        return value <= new Date();
-      },
-      message: "Date cannot be in the future.",
-    },
+    // validate: {
+    //   validator: function (value) {
+    //     return value <= new Date();
+    //   },
+    //   message: "Date cannot be in the future.",
+    // },
   },
 
   isRecurring: {
@@ -56,7 +57,7 @@ const transactionSchema = new mongoose.Schema({
 
   frequency: {
     type: String,
-    enum: ["Daily", "Weekly", "Monthly", "Yearly"],
+    enum: ["daily", "weekly", "monthly", "yearly"],
   },
 
   startdate: {

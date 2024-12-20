@@ -36,20 +36,20 @@ const budgetSchema = new mongoose.Schema({
 
   duration: {
     type: String,
-    enum: ["One Time", "Week", "Month", "Year"],
+    enum: ["One-Time", "Week", "Month", "Year"],
     required: false,
   },
 
-  date: {
-    type: Date,
-    required: [true, "Date is required."],
-    validate: {
-      validator: function (value) {
-        return value <= new Date();
-      },
-      message: "Date cannot be in the future.",
-    },
-  },
+  // date: {
+  //   type: Date,
+  //   required: [true, "Date is required."],
+  // validate: {
+  //   validator: function (value) {
+  //     return value <= new Date();
+  //   },
+  //   message: "Date cannot be in the future.",
+  // },
+  // },
 
   startDate: {
     type: Date,

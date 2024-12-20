@@ -4,32 +4,41 @@ const AppError = require("../utils/AppError");
 const User = require("../models/UserModel");
 const { uploadImageToDrive } = require("../services/driveService");
 
+// Login a user
+const loginUser = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+    const user = await User.findByCredentials(email, password);
+    const token = await user.generateAuthToken();
+    res.status(200).json({
+      success: true,
+      message: "User logged in successfully",
+      data: { user, token },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // Add a new user with optional image upload
 const addUser = async (req, res, next) => {
-  console.log("Adding User");
   try {
     const userData = req.body;
-    let imageLink = "";
+    // let imageLink = "";
 
-    if (req.file) {
-      // Handle image upload
-      const uploadResult = await uploadImageToDrive(
-        req.file.path,
-        userData._id.toString()
-      );
-      imageLink = uploadResult.link;
+    // if (req.file) {
+    //   // Handle image upload
+    //   const uploadResult = await uploadImageToDrive(
+    //     req.file.path,
+    //     userData._id.toString()
+    //   );
+    //   imageLink = uploadResult.link;
 
-      // Cleanup the temporary file after upload
-      fs.unlinkSync(req.file.path);
-    }
+    //   // Cleanup the temporary file after upload
+    //   fs.unlinkSync(req.file.path);
+    // }
 
-    const user = new User(
-      {
-        ...userData,
-        profile_picture: imageLink,
-      }
-      // { runValidators: true }
-    );
+    const user = new User(userData);
 
     await user.save();
 
@@ -237,6 +246,7 @@ const getUserGoals = async (req, res, next) => {
 };
 
 module.exports = {
+  loginUser,
   addUser,
   getUsers,
   getUser,

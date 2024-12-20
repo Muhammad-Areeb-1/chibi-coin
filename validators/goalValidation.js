@@ -7,57 +7,57 @@ const validateGoal = [
     .isMongoId()
     .withMessage("User ID must be a valid MongoDB ObjectId."),
 
-  body("title")
+  body("name")
     .notEmpty()
-    .withMessage("Title is required.")
+    .withMessage("name is required.")
     .isString()
-    .withMessage("Title must be a string.")
+    .withMessage("name must be a string.")
     .isLength({ min: 3, max: 100 })
-    .withMessage("Title must be between 3 and 100 characters."),
+    .withMessage("name must be between 3 and 100 characters."),
 
-  body("target_amount")
+  body("target")
     .notEmpty()
-    .withMessage("Target amount is required.")
+    .withMessage("Target is required.")
     .isFloat({ gt: 0 })
-    .withMessage("Target amount must be a positive number.")
+    .withMessage("Target must be a positive number.")
     .toFloat(),
 
-  body("current_amount")
+  body("saved")
     .notEmpty()
-    .withMessage("Current amount is required.")
+    .withMessage("Saved is required.")
     .isFloat({ min: 0 })
-    .withMessage("Current amount cannot be negative.")
+    .withMessage("Saved cannot be negative.")
     .toFloat()
     .custom((value, { req }) => {
       if (value > req.body.target_amount) {
-        throw new Error("Current amount cannot exceed the target amount.");
+        throw new Error("Saved cannot exceed the target amount.");
       }
       return true;
     }),
 
-  body("target_date")
+  body("desiredDate")
     .notEmpty()
-    .withMessage("Target date is required.")
+    .withMessage("Desired date is required.")
     .isISO8601()
-    .withMessage("Target date must be a valid date (ISO format).")
+    .withMessage("Desired date must be a valid date (ISO format).")
     .custom((value) => {
       if (new Date(value) <= Date.now()) {
-        throw new Error("Target date must be in the future.");
+        throw new Error("Desired date must be in the future.");
       }
       return true;
     }),
 
-  body("description")
-    .optional()
-    .isString()
-    .withMessage("Description must be a string.")
-    .isLength({ max: 500 })
-    .withMessage("Description cannot exceed 500 characters."),
+  // body("description")
+  //   .optional()
+  //   .isString()
+  //   .withMessage("Description must be a string.")
+  //   .isLength({ max: 500 })
+  //   .withMessage("Description cannot exceed 500 characters."),
 
-  body("status")
-    .optional()
-    .isIn(["active", "completed", "paused"])
-    .withMessage('Status must be one of: "active", "completed", or "paused"'),
+  // body("status")
+  //   .optional()
+  //   .isIn(["active", "completed", "paused"])
+  //   .withMessage('Status must be one of: "active", "completed", or "paused"'),
 ];
 
 module.exports = { validateGoal };

@@ -5,6 +5,7 @@ const { validateUser } = require("../validators/userValidation");
 const { validateRequest } = require("../middlewares/validateRequest");
 
 const {
+  loginUser,
   getUsers,
   addUser,
   getUser,
@@ -27,11 +28,14 @@ router.post("/verify-token", (req, res) => {
   });
 });
 
+// Login route
+router.post("/login", loginUser);
+
 router.post(
   "/",
   validateUser,
   validateRequest,
-  upload.single("profile_picture"),
+  // upload.single("profile_picture"),
   addUser
 );
 
@@ -43,8 +47,8 @@ router.get("/email/:email", getUserFromEmail);
 
 router.put(
   "/:id",
-  validateUser,
-  validateRequest,
+  // validateUser,
+  // validateRequest,
   upload.single("profile_picture"),
   // verifyFirebaseToken,
   updateUser

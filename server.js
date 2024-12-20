@@ -2,8 +2,12 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const bodyParser = require("body-parser");
+// For Logging
+const morgan = require("morgan");
+
 const connectDB = require("./config/db");
 const errorHandler = require("./middlewares/errorHandler");
+
 const userRoutes = require("./routes/userRoutes");
 const transactionRoutes = require("./routes/transactionRoutes");
 const budgetRoutes = require("./routes/budgetRoutes");
@@ -19,6 +23,7 @@ const app = express();
 // app.use(cors());
 app.use(bodyParser.json());
 app.use(errorHandler);
+app.use(morgan("dev"));
 
 // // --------------------------------------------  CORS  -------------------------------------------
 

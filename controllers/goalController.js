@@ -1,5 +1,6 @@
 const AppError = require("../utils/AppError");
 const Goal = require("../models/GoalModel");
+const User = require("../models/UserModel");
 
 // Add a new goal
 const addGoal = async (req, res, next) => {
@@ -62,6 +63,7 @@ const getGoal = async (req, res, next) => {
 // Update a goal
 const updateGoal = async (req, res, next) => {
   try {
+    console.log(req.body);
     const goal = await Goal.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       // runValidators: true,

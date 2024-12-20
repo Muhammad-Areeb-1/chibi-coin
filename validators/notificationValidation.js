@@ -15,18 +15,18 @@ const validateNotification = [
     .isLength({ min: 3, max: 50 })
     .withMessage("Title must be between 3 and 50 characters."),
 
-  body("message")
-    .notEmpty()
-    .withMessage("Message is required.")
+  body("details")
+    // .notEmpty()
+    // .withMessage("Detail is required.")
     .isString()
-    .withMessage("Message must be a string.")
+    .withMessage("Details must be a string.")
     .isLength({ min: 3, max: 200 })
-    .withMessage("Message must be between 3 and 200 characters."),
+    .withMessage("Details must be between 3 and 200 characters."),
 
-  body("read")
-    .optional()
-    .isBoolean()
-    .withMessage("Read must be a boolean value."),
+  // body("read")
+  //   .optional()
+  //   .isBoolean()
+  //   .withMessage("Read must be a boolean value."),
 ];
 
 module.exports = { validateNotification };

@@ -16,9 +16,9 @@ const notificationSchema = new mongoose.Schema({
 
   details: {
     type: String,
-    required: [true, "Message is required."],
-    minlength: [3, "Message must be at least 3 characters long."],
-    maxlength: [200, "Message cannot exceed 200 characters."],
+    // required: [true, "Detail is required."],
+    minlength: [3, "Detail must be at least 3 characters long."],
+    maxlength: [200, "Detail cannot exceed 200 characters."],
   },
 
   // read: {
