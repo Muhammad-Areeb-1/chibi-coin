@@ -23,29 +23,33 @@ export default function RecentTransactions() {
       showsHorizontalScrollIndicator={false}
     >
       <View style={styles.section}>
-        {data.recentTransactions.map((tx) => (
-          <View
-            key={tx.id}
-            style={[
-              styles.transaction,
-              tx.type === "added"
-                ? styles.transactionAdded
-                : styles.transactionDeducted,
-            ]}
-          >
-            <Text style={styles.transactionName}>{tx.name}</Text>
-            <View style={styles.transactionDetails}>
-              <Text style={styles.transactionAmount}>
-                {getCurrencySymbol(tx.currency)} {tx.amount.toFixed(2)}
-              </Text>
-              {tx.type === "added" ? (
-                <Icon name="arrow-up" size={20} color="#2BCB79" />
-              ) : (
-                <Icon name="arrow-down" size={20} color="#fa5252" />
-              )}
+        {data.recentTransactions && data.recentTransactions.length > 0 ? (
+          data.recentTransactions.map((tx) => (
+            <View
+              key={tx.id}
+              style={[
+                styles.transaction,
+                tx.type === "added"
+                  ? styles.transactionAdded
+                  : styles.transactionDeducted,
+              ]}
+            >
+              <Text style={styles.transactionName}>{tx.name}</Text>
+              <View style={styles.transactionDetails}>
+                <Text style={styles.transactionAmount}>
+                  {getCurrencySymbol(tx.currency)} {tx.amount.toFixed(2)}
+                </Text>
+                {tx.type === "added" ? (
+                  <Icon name="arrow-up" size={20} color="#2BCB79" />
+                ) : (
+                  <Icon name="arrow-down" size={20} color="#fa5252" />
+                )}
+              </View>
             </View>
-          </View>
-        ))}
+          ))
+        ) : (
+          <Text style={styles.noTransactionsText}>No recent transactions</Text>
+        )}
       </View>
     </ScrollView>
   );

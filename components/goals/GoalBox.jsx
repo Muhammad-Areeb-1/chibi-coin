@@ -24,9 +24,11 @@ export default function GoalBox() {
 
       <FlatList
         data={data.goals}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item) => item._id.toString()}
         renderItem={({ item }) => {
-          const progress = Math.min(Math.max(item.saved / item.target, 0), 1); // Ensure progress is between 0 and 1
+          const progress = parseFloat(
+            Math.min(Math.max(item.saved / item.target, 0), 1).toFixed(2)
+          );
           return (
             <TouchableOpacity
               style={styles.section}

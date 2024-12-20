@@ -37,7 +37,7 @@ export default function BudgetDetail({ route }) {
         {
           text: "OK",
           onPress: () => {
-            deleteBudget(budgetItem.id);
+            deleteBudget(budgetItem._id);
             navigation.navigate("Details");
           },
         },

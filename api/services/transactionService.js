@@ -2,6 +2,7 @@ import { apiClient } from "../apiClient";
 
 export const createTransaction = async (transactionData) => {
   try {
+    console.log("FE createTransaction accessed: ", transactionData);
     const response = await apiClient.post("/transactions", transactionData);
     return response.data;
   } catch (error) {

@@ -18,7 +18,7 @@ const AddTransactionScreen = ({ navigation }) => {
   const [notes, setNotes] = useState("");
   const [type, setType] = useState("expense");
   const [category, setCategory] = useState("Food and Drinks");
-  const [currency, setCurrency] = useState(data.user.currency);
+  const [currency, setCurrency] = useState(data.user?.currency || "USD");
   const [date, setDate] = useState(new Date());
   const [isRecurring, setIsRecurring] = useState(false);
   const [frequency, setFrequency] = useState("daily");
@@ -34,7 +34,7 @@ const AddTransactionScreen = ({ navigation }) => {
     setNotes("");
     setType("expense");
     setCategory("Food and Drinks");
-    setCurrency(data.user.currency);
+    setCurrency(data.user?.currency || "USD");
     setDate(new Date());
     setIsRecurring(false);
     setFrequency("daily");
@@ -90,7 +90,7 @@ const AddTransactionScreen = ({ navigation }) => {
       // Reset all states and set index to 0 when the screen comes into focus
       resetStates();
       setIndex(0);
-    }, [data.user.currency])
+    }, [data.user?.currency])
   );
 
   const FirstRoute = () => (

@@ -23,25 +23,29 @@ export default function UpcomingTransactions() {
       showsHorizontalScrollIndicator={false}
     >
       <View style={styles.section}>
-        {data.upcomingTransactions.map((transaction) => (
-          <View key={transaction.id} style={styles.transaction}>
-            <View style={styles.transactionDetails}>
-              <Text style={styles.transactionName}>{transaction.name}</Text>
-              <View style={styles.dateContainer}>
-                <Icon name="calendar" size={16} color="#666" />
-                <Text style={styles.transactionDate}>
-                  {new Date(transaction.date).toLocaleDateString()}
+        {data.upcomingTransactions && data.upcomingTransactions.length > 0 ? (
+          data.upcomingTransactions.map((transaction) => (
+            <View key={transaction.id} style={styles.transaction}>
+              <View style={styles.transactionDetails}>
+                <Text style={styles.transactionName}>{transaction.name}</Text>
+                <View style={styles.dateContainer}>
+                  <Icon name="calendar" size={16} color="#666" />
+                  <Text style={styles.transactionDate}>
+                    {new Date(transaction.date).toLocaleDateString()}
+                  </Text>
+                </View>
+                <Text style={styles.transactionAmount}>
+                  {getCurrencySymbol(transaction.currency)}{" "}
+                  {transaction.amount.toFixed(2)}
                 </Text>
               </View>
             </View>
-            <View style={styles.amountAndDate}>
-              <Text style={styles.transactionAmount}>
-                {getCurrencySymbol(transaction.currency)}{" "}
-                {transaction.amount.toFixed(2)}
-              </Text>
-            </View>
-          </View>
-        ))}
+          ))
+        ) : (
+          <Text style={styles.noTransactionsText}>
+            No upcoming transactions
+          </Text>
+        )}
       </View>
     </ScrollView>
   );

@@ -6,19 +6,19 @@ import Titlebar from "../layout/Titlebar";
 import Footer from "../layout/Footer";
 import BudgetBox from "../budget/BudgetBox";
 import GoalBox from "../goals/GoalBox";
-import { DataContext, fetchBudgetsGoalsData } from "../contexts/DataContext";
+import { DataContext } from "../contexts/DataContext";
 
 export default function DetailsScreen() {
-  const { data } = useContext(DataContext);
+  const { data, fetchBudgetsGoalsData } = useContext(DataContext);
 
   useFocusEffect(
     React.useCallback(() => {
       async function fetchData() {
-        await fetchBudgetsGoalsData(data.user.id);
+        await fetchBudgetsGoalsData(data.user._id);
       }
 
       fetchData();
-    }, [data.user.id])
+    }, [])
   );
 
   return (

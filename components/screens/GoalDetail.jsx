@@ -28,16 +28,17 @@ export default function GoalDetail({ route }) {
   const navigation = useNavigation();
 
   useEffect(() => {
-    const updatedGoal = data.goals.find((g) => g.id === goal.id);
+    const updatedGoal = data.goals.find((g) => g._id === goal._id);
     if (updatedGoal) {
       setCurrentGoal(updatedGoal);
     }
-  }, [data.goals, goal.id]);
+  }, [data.goals, goal._id]);
 
   const handleAddAmount = () => {
     const amount = parseFloat(amountToAdd.replace(/,/g, ""));
     if (!isNaN(amount) && amount > 0) {
-      updateGoal(goal.id, amount);
+      console.log("Adding amount:", amount);
+      updateGoal(goal._id, amount);
       setAmountToAdd("");
     }
   };
@@ -59,7 +60,7 @@ export default function GoalDetail({ route }) {
         {
           text: "OK",
           onPress: () => {
-            deleteGoal(goal.id);
+            deleteGoal(goal._id);
             navigation.navigate("Details");
           },
         },

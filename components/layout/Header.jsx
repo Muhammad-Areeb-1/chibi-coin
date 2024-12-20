@@ -9,7 +9,7 @@ export default function Header() {
   const { data } = useContext(DataContext);
 
   const renderUsername = () => {
-    const username = data.user.name;
+    const username = data.user?.name || "Hello";
     if (username.length > 16) {
       return "Welcome";
     } else if (username.length >= 10 && username.length <= 16) {
@@ -25,7 +25,7 @@ export default function Header() {
         onPress={() => navigation.navigate("User")}
         style={styles.iconContainer}
       >
-        {data.user.imageUri ? (
+        {data.user?.imageUri ? (
           <Image
             source={{ uri: data.user.imageUri }}
             style={styles.avatarImage}

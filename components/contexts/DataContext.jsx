@@ -2,6 +2,8 @@ import React, { createContext, useState } from "react";
 import {
   createUser,
   editUser,
+  fetchUserBudgets,
+  fetchUserGoals,
   fetchUserNotifications,
   fetchUserTransactions,
   getUser,
@@ -20,11 +22,15 @@ export const DataContext = createContext();
 export const DataProvider = ({ children }) => {
   const [data, setData] = useState({
     user: {
+      _id: null,
       name: "",
       email: "",
       // password: null,
       currency: "PKR",
       imageUri: null,
+      balance: 0,
+      income: 0,
+      expense: 0,
     },
     budget: [
       // {
@@ -66,9 +72,6 @@ export const DataProvider = ({ children }) => {
       //   desiredDate: new Date(),
       // },
     ],
-    balance: 0,
-    income: 0,
-    expense: 0,
     recentTransactions: [
       // {
       //   id: 1,
@@ -122,54 +125,96 @@ export const DataProvider = ({ children }) => {
       //   details: "Congratulations! You have achieved your Bike goal.",
       // },
     ],
-    balanceHistory: [
-      // { date: "2023-01-01", balance: 1000 },
-      // { date: "2023-02-01", balance: 1200 },
-      // { date: "2023-03-01", balance: 1100 },
-      // { date: "2023-04-01", balance: 1300 },
-      // { date: "2023-05-01", balance: 1250 },
-    ],
   });
 
   // Getting initial data after signin or signup
   const fetchInitialData = async (email) => {
-    // Fetch user data
-    const userData = await getDataAfterAuth(email);
-
-    // Fetch transactions data
-    const transactionsData = await fetchUserTransactions(id);
-    const recentTransactions = transactionsData.filter(
-      (transaction) => transaction.date > new Date()
-    );
-    const upcomingTransactions = transactionsData.filter(
-      (transaction) => transaction.date <= new Date()
-    );
-
-    // Add fetched data to state
-    setData({
-      user: userData,
-      recentTransactions,
-      upcomingTransactions,
-    });
+    await getDataAfterAuth(email);
   };
 
   const getDataAfterAuth = async (email) => {
     const userData = await getUserFromEmail(email);
-    return userData;
+    setData((prevData) => ({
+      ...prevData,
+      // user: userData.data,
+      user: {
+        _id: userData.data._id,
+        name: userData.data.name,
+        email: userData.data.email,
+        currency: userData.data.currency,
+        imageUri: userData.data.imageUri,
+        balance: userData.data.balance,
+        income: userData.data.income,
+        expense: userData.data.expense,
+      },
+    }));
+    // return userData;
   };
 
   // Get home page data
   const fetchHomePageData = async (id) => {
     fetchUserData(id);
-    const transactionsData = await fetchUserTransactions(id);
-    setData({
-      recentTransactions: transactionsData.filter(
-        (transaction) => transaction.date > new Date()
-      ),
-      upcomingTransactions: transactionsData.filter(
-        (transaction) => transaction.date <= new Date()
-      ),
-    });
+    const transactions = await fetchUserTransactions(id);
+    const transactionsData = transactions.data;
+    const recentTransactions = transactionsData.filter(
+      (transaction) => new Date(transaction.date) <= new Date()
+    );
+    const totalBalance = recentTransactions.reduce(
+      (acc, transaction) =>
+        transaction.type == "added"
+          ? acc + transaction.amount
+          : acc - transaction.amount,
+      0
+    );
+
+    // Calculating the income and expense for the current month
+    const currentMonth = new Date().getMonth();
+    const currentYear = new Date().getFullYear();
+
+    const currentMonthTransactions = recentTransactions.filter(
+      (transaction) =>
+        new Date(transaction.date).getMonth() == currentMonth &&
+        new Date(transaction.date).getFullYear() == currentYear
+    );
+
+    const currentMonthIncome = parseFloat(
+      currentMonthTransactions
+        .reduce(
+          (acc, transaction) =>
+            transaction.type == "added" ? acc + transaction.amount : acc,
+          0
+        )
+        .toFixed(2)
+    );
+
+    const currentMonthExpense = parseFloat(
+      currentMonthTransactions
+        .reduce(
+          (acc, transaction) =>
+            transaction.type == "deducted" ? acc + transaction.amount : acc,
+          0
+        )
+        .toFixed(2)
+    );
+
+    const newUser = {
+      ...data.user,
+      balance: totalBalance,
+      income: currentMonthIncome,
+      expense: currentMonthExpense,
+    };
+
+    editUser(data.user._id, newUser);
+    const upcomingTransactions = transactionsData.filter(
+      (transaction) => new Date(transaction.date) > new Date()
+    );
+
+    setData((prevData) => ({
+      ...prevData,
+      user: newUser,
+      recentTransactions,
+      upcomingTransactions,
+    }));
   };
 
   // Get user data
@@ -177,7 +222,16 @@ export const DataProvider = ({ children }) => {
     const userData = await getUser(id);
     setData((prevData) => ({
       ...prevData,
-      user: userData,
+      user: {
+        _id: userData.data._id,
+        name: userData.data.name,
+        email: userData.data.email,
+        currency: userData.data.currency,
+        imageUri: userData.data.imageUri,
+        balance: userData.data.balance,
+        income: userData.data.income,
+        expense: userData.data.expense,
+      },
     }));
   };
 
@@ -192,23 +246,39 @@ export const DataProvider = ({ children }) => {
 
   // Get user's budgets and goals
   const fetchBudgetsGoalsData = async (id) => {
-    const budgetsData = await fetchUserBudgets(id);
-    const goalsData = await fetchUserGoals(id);
-    setData((prevData) => ({
-      ...prevData,
-      budget: budgetsData,
-      goals: goalsData,
-    }));
+    try {
+      const budgets = await fetchUserBudgets(id);
+      const budgetsData = budgets.data;
+      setData((prevData) => ({
+        ...prevData,
+        budget: budgetsData,
+      }));
+    } catch (error) {
+      console.log(error);
+    }
+    try {
+      const goals = await fetchUserGoals(id);
+      const goalsData = goals.data;
+      setData((prevData) => ({
+        ...prevData,
+        goals: goalsData,
+      }));
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const addUser = async (user) => {
-    const newUser = await createUser(user);
+    await createUser(user);
   };
 
   const addTransaction = async (transaction) => {
     const currentDate = new Date();
-    const newTransaction = await createTransaction(transaction);
-    const transactionDate = new Date(newTransaction.date);
+    const user_id = data.user._id;
+    const transactionWithUserId = { ...transaction, user_id };
+    const newTransaction = await createTransaction(transactionWithUserId);
+    const transactionDate = new Date(newTransaction.data.date);
+    console.log("New Transaction: ", transactionDate);
 
     if (transactionDate > currentDate) {
       // Add to upcomingTransactions if the transaction date is in the future
@@ -216,20 +286,26 @@ export const DataProvider = ({ children }) => {
         ...prevData,
         upcomingTransactions: [
           ...prevData.upcomingTransactions,
-          newTransaction,
+          newTransaction.data,
         ],
       }));
     } else {
       // Add to recentTransactions if the transaction date is in the past or today
       setData((prevData) => ({
         ...prevData,
-        recentTransactions: [...prevData.recentTransactions, newTransaction],
+        recentTransactions: [
+          ...prevData.recentTransactions,
+          newTransaction.data,
+        ],
       }));
     }
   };
 
   const addBudget = async (budget) => {
-    const newBudget = await createBudget(budget);
+    const user_id = data.user._id;
+    const budgetWithUserId = { ...budget, user_id };
+    console.log("Budget with user ID: ", budgetWithUserId);
+    const newBudget = await createBudget(budgetWithUserId);
     setData((prevData) => ({
       ...prevData,
       budget: [...prevData.budget, newBudget],
@@ -237,6 +313,8 @@ export const DataProvider = ({ children }) => {
   };
 
   const addGoal = async (goal) => {
+    const user_id = data.user._id;
+    goal.user_id = user_id;
     const newGoal = await createGoal(goal);
     setData((prevData) => ({
       ...prevData,
@@ -245,15 +323,18 @@ export const DataProvider = ({ children }) => {
   };
 
   const updateGoal = async (goalId, amountToAdd) => {
-    var goalToBeUpdated = data.goals.find((goal) => goal.id === goalId);
-    goalToBeUpdated.saved += amountToAdd;
-
+    var goalToBeUpdated = data.goals.find((goal) => goal._id === goalId);
+    goalToBeUpdated = {
+      ...goalToBeUpdated,
+      saved: goalToBeUpdated.saved + amountToAdd,
+    };
+    console.log("Goal to be updated: ", goalToBeUpdated);
     await editGoal(goalId, goalToBeUpdated);
 
     setData((prevData) => ({
       ...prevData,
       goals: prevData.goals.map((goal) =>
-        goal.id === goalId
+        goal._id === goalId
           ? {
               ...goal,
               saved: parseFloat((goal.saved + amountToAdd).toFixed(2)),
@@ -274,21 +355,19 @@ export const DataProvider = ({ children }) => {
   };
 
   const updateUserField = (field, value) => {
+    const updatedUser = { ...data.user, [field]: value };
     setData((prevData) => ({
       ...prevData,
-      user: {
-        ...prevData.user,
-        [field]: value,
-      },
+      user: updatedUser,
     }));
-    editUser(data.user.id, data.user);
+    editUser(data.user._id, updatedUser);
   };
 
   const deleteGoal = async (goalId) => {
     await removeGoal(goalId);
     setData((prevData) => ({
       ...prevData,
-      goals: prevData.goals.filter((goal) => goal.id !== goalId),
+      goals: prevData.goals.filter((goal) => goal._id !== goalId),
     }));
   };
 
@@ -296,7 +375,7 @@ export const DataProvider = ({ children }) => {
     await removeBudget(budgetId);
     setData((prevData) => ({
       ...prevData,
-      budget: prevData.budget.filter((budget) => budget.id !== budgetId),
+      budget: prevData.budget.filter((budget) => budget._id !== budgetId),
     }));
   };
 
@@ -312,12 +391,12 @@ export const DataProvider = ({ children }) => {
         fetchBudgetsGoalsData,
         getDataAfterAuth,
         addUser,
+        addTransaction,
         addBudget,
         addGoal,
         updateGoal,
         updateUserImage,
         updateUserField,
-        addTransaction,
         deleteGoal,
         deleteBudget,
       }}

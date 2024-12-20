@@ -29,11 +29,11 @@ const User = ({ navigation }) => {
   useFocusEffect(
     React.useCallback(() => {
       async function fetchData() {
-        await fetchUserData(data.user.id);
+        await fetchUserData(data.user._id);
       }
 
       fetchData();
-    }, [data.user.id])
+    }, [])
   );
 
   const pickImageAndUpload = async () => {

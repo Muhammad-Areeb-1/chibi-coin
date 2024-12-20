@@ -13,7 +13,7 @@ import Dashboard from "../expense/Dashboard";
 import RecentTransactions from "../expense/RecentTransactions";
 import UpcomingTransactions from "../expense/UpcomingTransactions";
 import DefaultLayout from "../layout/HomeLayout";
-import { DataContext, fetchHomePageData } from "../contexts/DataContext";
+import { DataContext } from "../contexts/DataContext";
 
 const initialLayout = { width: Dimensions.get("window").width };
 
@@ -23,6 +23,17 @@ export default function HomeScreen({ navigation }) {
     { key: "recent", title: "Recent Transactions" },
     { key: "upcoming", title: "Upcoming Transactions" },
   ]);
+  const { data, fetchHomePageData } = useContext(DataContext);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      async function fetchData() {
+        await fetchHomePageData(data.user._id);
+      }
+
+      fetchData();
+    }, [])
+  );
 
   const renderScene = SceneMap({
     recent: RecentTransactions,
@@ -38,17 +49,6 @@ export default function HomeScreen({ navigation }) {
       useNativeDriver: true,
     }).start();
   }, [index]);
-
-  const { data } = useContext(DataContext);
-  useFocusEffect(
-    React.useCallback(() => {
-      async function fetchData() {
-        await fetchHomePageData(data.user.id);
-      }
-
-      fetchData();
-    }, [data.user.id])
-  );
 
   const CustomTabBar = ({ navigationState, setIndex }) => {
     return (

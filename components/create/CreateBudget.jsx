@@ -22,7 +22,7 @@ const CreateBudget = () => {
   const navigation = useNavigation();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
-  const [duration, setDuration] = useState("weekly");
+  const [duration, setDuration] = useState("Week");
   const [categories, setCategories] = useState([]);
   const [showStartDatePicker, setShowStartDatePicker] = useState(false);
   const [showEndDatePicker, setShowEndDatePicker] = useState(false);
@@ -34,7 +34,7 @@ const CreateBudget = () => {
     React.useCallback(() => {
       setName("");
       setAmount("");
-      setDuration("weekly");
+      setDuration("Week");
       setCategories([]);
       setStartDate(new Date());
       setEndDate(new Date());
@@ -52,7 +52,7 @@ const CreateBudget = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (validateFields()) {
       const newBudget = {
         name,
@@ -60,10 +60,9 @@ const CreateBudget = () => {
         spent: 0,
         duration,
         categories,
-        startDate: duration === "one-time" ? startDate : null,
-        endDate: duration === "one-time" ? endDate : null,
+        ...(duration === "one-time" && { startDate, endDate }),
       };
-      addBudget(newBudget);
+      await addBudget(newBudget);
       navigation.navigate("Details");
     } else {
       const firstErrorField = Object.keys(errors)[0];
@@ -125,7 +124,7 @@ const CreateBudget = () => {
             <Picker.Item label="One-Time" value="One-Time" />
           </Picker>
           {/* Inside the JSX of the CreateBudget component */}
-          {duration === "one-time" && (
+          {duration === "One-Time" && (
             <>
               <View style={styles.dateFieldsContainer}>
                 <View style={styles.dateFieldWrapper}>

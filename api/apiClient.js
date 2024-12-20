@@ -1,6 +1,7 @@
 import axios from "axios";
+// import { response } from "../../backend/server";
 
-const apiServerUrl = "http://192.168.18.17:5000";
+const apiServerUrl = "http://192.168.18.70:5000"; // Change the IP address to your backend server IP address
 
 const apiClient = axios.create({
   baseURL: `${apiServerUrl}/api`,
@@ -18,26 +19,24 @@ const userApiClient = axios.create({
 });
 
 apiClient.interceptors.request.use(
-  // (config) => {
-  //   const token = localStorage.getItem("token");
-  //   if (token) {
-  //     config.headers.Authorization = `Bearer ${token}`;
-  //   }
-  //   return config;
-  // },
+  (response) => {
+    return response;
+  },
+  (config) => {
+    return config;
+  },
   (error) => {
     return Promise.reject(error);
   }
 );
 
 userApiClient.interceptors.request.use(
-  // (config) => {
-  //   const token = localStorage.getItem("token");
-  //   if (token) {
-  //     config.headers.Authorization = `Bearer ${token}`;
-  //   }
-  //   return config;
-  // },
+  (response) => {
+    return response;
+  },
+  (config) => {
+    return config;
+  },
   (error) => {
     return Promise.reject(error);
   }

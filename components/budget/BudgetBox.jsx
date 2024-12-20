@@ -24,14 +24,21 @@ export default function BudgetBox() {
 
       <FlatList
         data={data.budget}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item) =>
+          item._id ? item._id.toString() : Math.random().toString()
+        }
         renderItem={({ item }) => {
-          const progress = Math.min(Math.max(item.spent / item.amount, 0), 1); // Ensure progress is between 0 and 1
+          const spent = item.spent || 0;
+          const amount = item.amount || 1;
+          const progress = Math.min(Math.max(spent / amount, 0), 1); // Ensure progress is between 0 and 1
           return (
             <TouchableOpacity
               onPress={() =>
                 navigation.navigate("BudgetDetail", {
-                  budgetItem: { ...item, date: item.date.toISOString() },
+                  budgetItem: {
+                    ...item,
+                    date: item.date ? item.date.toISOString() : null,
+                  },
                 })
               }
             >

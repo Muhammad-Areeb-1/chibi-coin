@@ -9,13 +9,14 @@ import {
   Alert,
 } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
-import { DataContext, getDataAfterAuth } from "../contexts/DataContext";
+import { DataContext } from "../contexts/DataContext";
 import app from "../utils/firebaseConfig";
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+// import { loginUser } from "../../api/services/userService";
 
 const auth = getAuth(app);
 const LoginScreen = ({ navigation }) => {
-  const { data } = useContext(DataContext);
+  const { data, fetchInitialData } = useContext(DataContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -25,11 +26,12 @@ const LoginScreen = ({ navigation }) => {
       Alert.alert("Error", "Please fill in all fields.");
       return;
     }
+    // await loginUser({ email, password });
 
     // Attempt to log in using Firebase Authentication
     signInWithEmailAndPassword(auth, email, password)
-      .then((userCredential) => {
-        const user = userCredential.user;
+      .then(async (userCredential) => {
+        // const email = userCredential.user.email;
 
         // If successful, show success alert and navigate
         Alert.alert("Success", "Login successful!");
@@ -48,7 +50,7 @@ const LoginScreen = ({ navigation }) => {
           Alert.alert("Error", `Login failed: ${errorMessage}`);
         }
       });
-    await getDataAfterAuth(email);
+    await fetchInitialData(email);
   };
   return (
     <View style={styles.container}>

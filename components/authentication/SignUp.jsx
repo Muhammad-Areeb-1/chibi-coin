@@ -9,13 +9,13 @@ import {
   Alert,
 } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
-import { DataContext, addUser } from "../contexts/DataContext";
+import { DataContext } from "../contexts/DataContext";
 import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 import app from "../utils/firebaseConfig";
 
 const auth = getAuth(app);
 const CreateAccountScreen = ({ navigation }) => {
-  const { setData } = useContext(DataContext);
+  const { setData, addUser } = useContext(DataContext);
 
   // Local state for form inputs
   const [name, setName] = useState("");
@@ -30,6 +30,16 @@ const CreateAccountScreen = ({ navigation }) => {
     }
 
     console.log("Creating user with email:", email);
+
+    const newUser = {
+      name: name,
+      email: email,
+      password: password,
+      currency: "PKR",
+    };
+    console.log("newUser: ", newUser);
+    // await createUser(newUser);
+    await addUser(newUser);
 
     // Use Firebase Authentication to create a new user
     createUserWithEmailAndPassword(auth, email, password)
@@ -74,12 +84,6 @@ const CreateAccountScreen = ({ navigation }) => {
         console.log("Error during sign-up:", errorCode, errorMessage);
         Alert.alert("Error", `Code: ${errorCode}, Message: ${errorMessage}`);
       });
-    const newUser = {
-      name: name,
-      email: email,
-      password: password,
-    };
-    await addUser(newUser);
   };
 
   return (

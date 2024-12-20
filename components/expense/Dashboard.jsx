@@ -16,14 +16,19 @@ export default function Dashboard() {
     }
   };
 
-  const currencySymbol = getCurrencySymbol(data.user.currency);
+  const currencySymbol = data.user
+    ? getCurrencySymbol(data.user.currency)
+    : "$";
 
   return (
     <View style={styles.container}>
       <View style={styles.balanceContainer}>
         <Text style={styles.title}>Your Balance</Text>
         <Text style={styles.balance}>
-          {currencySymbol} {data.balance.toFixed(2)}
+          {currencySymbol}{" "}
+          {data.user.balance !== undefined && !isNaN(data.user.balance)
+            ? data.user.balance.toFixed(2)
+            : "0.00"}{" "}
         </Text>
       </View>
       <View style={styles.row}>
@@ -32,7 +37,10 @@ export default function Dashboard() {
             <View>
               <Text style={styles.metricLabel}>Income</Text>
               <Text style={styles.metricValue}>
-                {currencySymbol} {data.income.toFixed(2)}
+                {currencySymbol}{" "}
+                {data.user.income !== undefined && !isNaN(data.user.income)
+                  ? data.user.income.toFixed(2)
+                  : "0.00"}
               </Text>
             </View>
             <Icon
@@ -48,7 +56,10 @@ export default function Dashboard() {
             <View>
               <Text style={styles.metricLabel}>Expense</Text>
               <Text style={styles.metricValue}>
-                {currencySymbol} {data.expense.toFixed(2)}
+                {currencySymbol}{" "}
+                {data.user.expense !== undefined && !isNaN(data.user.expense)
+                  ? data.user.expense.toFixed(2)
+                  : "0.00"}
               </Text>
             </View>
             <Icon

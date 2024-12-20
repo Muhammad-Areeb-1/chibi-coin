@@ -1,15 +1,27 @@
 const { apiClient, userApiClient } = require("../apiClient");
 
-export const createUser = async (userData, picture) => {
-  const formData = new FormData();
-
-  for (const key in userData) {
-    formData.append(key, userData[key]);
+// Login user
+export const loginUser = async (userData) => {
+  try {
+    const response = await apiClient.post("/users/login", userData);
+    return response.data;
+  } catch (error) {
+    throw error;
   }
-  formData.append("picture", picture);
+};
+
+export const createUser = async (userData) => {
+  // const formData = new FormData();
+
+  // for (const key in userData) {
+  //   formData.append(key, userData[key]);
+  // }
+  // formData.append("picture", picture);
 
   try {
-    const response = await userApiClient.post("/", formData);
+    console.log("FE createUser accessed: ", userData);
+    const response = await apiClient.post("/users", userData);
+    console.log("FE createUser response", response);
     return response.data;
   } catch (error) {
     throw error;
