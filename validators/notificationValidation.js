@@ -23,10 +23,10 @@ const validateNotification = [
     .isLength({ min: 3, max: 200 })
     .withMessage("Details must be between 3 and 200 characters."),
 
-  // body("read")
-  //   .optional()
-  //   .isBoolean()
-  //   .withMessage("Read must be a boolean value."),
+  body("isRead")
+    .optional()
+    .isBoolean()
+    .withMessage("Is Read must have a boolean value."),
 ];
 
 module.exports = { validateNotification };

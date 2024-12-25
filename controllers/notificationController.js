@@ -1,5 +1,6 @@
 const AppError = require("../utils/AppError");
 const Notification = require("../models/NotificationModel");
+const User = require("../models/UserModel");
 
 // Add a new notification
 const addNotification = async (req, res, next) => {

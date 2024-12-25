@@ -67,6 +67,26 @@ const updateBudget = async (req, res, next) => {
       new: true,
       // runValidators: true,
     });
+    // if (budget.amount == req.body.spent || budget.amount < req.body.spent) {
+    //   const notification = await Notification.create({
+    //     user_id: budget.user_id,
+    //     title: "Budget Alert",
+    //     details:
+    //       budget.amount == budget.spent
+    //         ? `You have spent all of your budget for ${budget.name}.`
+    //         : `You have exceeded your budget for ${budget.name}.`,
+    //   });
+    //   await notification.save();
+
+    //   // Update the user's notifications array
+    //   const user = await User.findById(budget.user_id);
+    //   if (!user) {
+    //     throw new AppError("User not found", 404);
+    //   }
+    //   user.notifications.push(notification._id);
+    //   await user.save();
+    // }
+
     if (!budget) {
       throw new AppError("Budget not found", 404);
     }

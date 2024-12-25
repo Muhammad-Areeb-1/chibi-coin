@@ -21,10 +21,14 @@ const notificationSchema = new mongoose.Schema({
     maxlength: [200, "Detail cannot exceed 200 characters."],
   },
 
-  // read: {
-  //   type: Boolean,
-  //   default: false,
-  // },
+  destinationUrl: {
+    type: String,
+  },
+
+  isRead: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 module.exports = mongoose.model("Notification", notificationSchema);
