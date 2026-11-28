@@ -17,7 +17,7 @@ https://github.com/MuhammadMahi585/Chibi-Coin/releases/download/v1.0.0/ChibiCoin
 
 ## Known Issues
 
-The application currently lacks complete backend (due to deployment issues) with notification module simulated for current version. The budget module also has a data type conversion issue in this version.
+Some functionalities of the application will have issues because some cloud resources, the app uses, have been shut down.
 
 
 ### QR APK
